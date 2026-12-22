@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recorrido del apartamento</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#d9d6cf;color:#26231f;font:15px/1.4 "Segoe UI",system-ui,sans-serif}
+#v{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:0}#v:active{cursor:grabbing}
+#carga{position:fixed;inset:0;display:grid;place-items:center;background:#d9d6cf}.listo #carga{display:none}
+.barra{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;background:#fbfaf7;border-radius:10px;box-shadow:0 2px 14px #0003;max-width:calc(100vw - 24px);overflow-x:auto}
+.barra.luz{bottom:auto;top:16px;left:auto;right:16px;transform:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:8px 13px;border-radius:6px;cursor:pointer;white-space:nowrap}button:hover{background:#ece8df}button[aria-pressed=true]{background:#2b2926;color:#fff}button:focus-visible{outline:2px solid #a9753c;outline-offset:1px}
+#ayuda{position:fixed;left:16px;top:108px;padding:8px 12px;background:#fbfaf7;border-radius:8px;font-size:14px;box-shadow:0 2px 14px #0002}
+#pad{display:none;position:fixed;right:16px;bottom:84px;grid-template:repeat(2,48px)/repeat(3,48px);gap:4px}#pad button{background:#fbfaf7e6;padding:0;font-size:18px;touch-action:none}
+@media (pointer:coarse){#pad{display:grid}#ayuda{display:none}}@media (max-width:760px){.barra:not(.luz){left:12px;right:12px;transform:none}#ayuda{display:none}}
+[hidden]{display:none!important}
+#modelos{position:fixed;left:16px;top:16px;padding:8px 12px 10px;background:#fbfaf7;border-radius:10px;box-shadow:0 2px 14px #0003;font-size:14px;max-width:calc(100vw - 180px)}#modelos select{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;padding:7px 8px;border:1px solid #cfc9bd;border-radius:6px;background:#fff;color:#26231f}
+#tinte{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;display:none;mix-blend-mode:multiply;background:radial-gradient(circle at 50% 45%,#ff9bb0,#d8456f 75%,#8d2356)}.pasion #tinte{display:block}.amoblando #tinte{width:calc(100% - 300px)}@media (max-width:760px){.amoblando #tinte{width:100%;height:58vh}}
+#panel{position:fixed;right:0;top:0;bottom:0;width:300px;background:#fbfaf7;box-shadow:0 0 18px #0002;display:none;flex-direction:column}
+.amoblando #panel{display:flex}.amoblando #v{width:calc(100% - 300px)}.amoblando .barra.luz{right:316px}.amoblando .barra:not(.luz){left:calc(50% - 150px);max-width:calc(100vw - 324px)}.amoblando #pad{right:316px}.amoblando #ayuda{display:none}
+#panel header{display:flex;align-items:center;gap:4px;padding:10px 10px 6px 16px}#panel h2{font-size:17px;font-weight:600;margin:0;flex:1}
+#resumen{padding:0 16px 8px;font-size:14px;color:#2d6a53}.mal{color:#b32a1f!important}
+#catalogo{overflow-y:auto;flex:1;padding:0 10px 10px}#catalogo h3{font-size:13px;font-weight:600;color:#6b655c;margin:12px 6px 2px}#catalogo button{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;padding:9px 8px}#catalogo small{color:#6b655c;font-size:13px}
+#ficha{padding:4px 16px 12px;overflow-y:auto;flex:1}#ficha .nom{display:flex;align-items:center;gap:6px;margin-left:-10px}#f-nombre{font-weight:600}
+#f-aviso{margin:6px 0 12px;font-size:14px;color:#2d6a53}.med{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.med label{font-size:13px;color:#6b655c}.med input{width:100%;font:inherit;font-size:16px;color:#26231f;padding:7px;border:1px solid #cfc9bd;border-radius:6px;background:#fff}
+.fila{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.fila button,#pie button{background:#ece8df;padding:9px 12px}.fila button:hover,#pie button:hover{background:#e0dacd}.fila .color{width:32px;height:32px;padding:0;border-radius:50%;border:1px solid #0003}.fila .color[aria-pressed=true]{outline:2px solid #2b2926;outline-offset:2px}
+#pie{display:flex;gap:6px;padding:10px 16px;border-top:1px solid #e4dfd4}#pie button{flex:1;padding:9px 6px}#pie button:disabled{opacity:.45;cursor:default}
+@media (max-width:760px){#panel{top:auto;left:0;width:auto;height:42vh;border-radius:14px 14px 0 0}.amoblando #v{width:100%;height:58vh;bottom:auto}.amoblando .barra.luz{right:16px}.amoblando .barra:not(.luz){left:12px;right:12px;bottom:calc(42vh + 8px);max-width:none}.amoblando #pad{display:none}#catalogo{display:grid;grid-template-columns:1fr 1fr;align-content:start}#catalogo[hidden]{display:none}#catalogo h3{grid-column:1/-1}#panel header{padding-top:6px}#pie{padding:8px 12px}}
+</style></head><body>
+<canvas id="v" tabindex="0" aria-label="Recorrido 3D del apartamento"></canvas><div id="carga">Cargando el apartamento…</div>
+<div id="tinte"></div><label id="modelos">¿Quieres ver cómo se vería amoblado?<select id="modelo"></select></label>
+<div id="ayuda">Arrastra para mirar. Camina con las flechas o WASD.</div>
+<div class="barra luz"><button data-modo="dia">Día</button><button data-modo="noche">Noche</button></div>
+<nav class="barra"><button data-ir="entrada">Entrada</button><button data-ir="cocina">Cocina</button><button data-ir="ropas">Ropas</button><button data-ir="sala">Sala</button><button data-ir="habitacion">Habitación</button><button data-ir="closet">Clóset</button><button data-ir="bano">Baño</button><button id="arriba">Desde arriba</button><button id="amoblar" aria-pressed="false">Amoblar</button></nav>
+<aside id="panel" aria-label="Amoblar"><header><h2>Amoblar</h2><button id="cerrar">Cerrar</button></header><div id="resumen" role="status"></div><div id="catalogo"></div>
+<div id="ficha" hidden><div class="nom"><button id="volver" aria-label="Volver a la lista">←</button><span id="f-nombre"></span></div><div id="f-aviso" role="status"></div>
+<div class="med"><label>Ancho (cm)<input id="f-ancho" inputmode="decimal"></label><label>Fondo (cm)<input id="f-fondo" inputmode="decimal"></label><label>Alto (cm)<input id="f-alto" inputmode="decimal"></label></div>
+<div class="fila" id="f-colores"></div><div class="fila"><span id="f-giro"><button id="g90">Girar 90°</button> <button id="g15">Girar 15°</button></span><button id="f-duplicar">Duplicar</button><button id="f-quitar">Quitar</button></div></div>
+<div id="pie"><button id="deshacer" disabled>Deshacer</button><button id="vaciar">Vaciar</button><button id="compartir">Compartir</button></div></aside>
+<div id="pad"><span></span><button data-tecla="w" aria-label="Avanzar">↑</button><span></span><button data-tecla="a" aria-label="Izquierda">←</button><button data-tecla="s" aria-label="Retroceder">↓</button><button data-tecla="d" aria-label="Derecha">→</button></div>
+<script>window.DATOS=/*DATOS*/;</script><script type="module">/*VISOR*/</script></body></html>

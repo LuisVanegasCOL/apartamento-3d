@@ -1,0 +1,12 @@
+{
+  "name": "recorrido-3d-apartamento",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "visor": "esbuild estructura/visor/visor.js --bundle --minify --format=esm --target=es2022 --outfile=estructura/visor/visor.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
